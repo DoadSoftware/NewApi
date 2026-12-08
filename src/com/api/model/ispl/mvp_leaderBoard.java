@@ -42,6 +42,7 @@ public class mvp_leaderBoard {
         this.data = data;
     }
 
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class Data {
         
     	@JsonProperty("top")
@@ -76,6 +77,7 @@ public class mvp_leaderBoard {
         }
     }
 
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class Player {
         
     	@JsonProperty("pid")
@@ -210,6 +212,7 @@ public class mvp_leaderBoard {
 
     }
 
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class Meta {
         private int total_players;
         private int total_rest;

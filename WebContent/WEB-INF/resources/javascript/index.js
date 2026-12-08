@@ -357,13 +357,13 @@ function processUserSelectionData(whatToProcess,dataToProcess){
 					break;
 			}
 			break;
-			case 'ILT20':
+		case 'ILT20':
 			switch(dataToProcess){
-					case 112:
-						processApiProcedures('CRICKET_PREDICTOR');
-						graphics = 'CRICKET_PREDICTOR';
-						break;
-					}
+			case 112:
+				processApiProcedures('CRICKET_PREDICTOR');
+				graphics = 'CRICKET_PREDICTOR';
+				break;
+			}
 			break;		
 		case 'CRICKET':
 		switch(dataToProcess){
@@ -429,7 +429,11 @@ function afterPageLoad(whichPageHasLoaded)
 	        graphics = 'ASIAN_HOCKEY_GOAL_SCORERS';
 	        processApiProcedures('READ-APIMATCH-AND-POPULATE');
 	        startMatchTimeUpdate();
-	    } else {
+	    }else if ($('#selectedBroadcaster').val().toUpperCase() === 'ILT20') {
+		    graphics = 'ASIAN_HOCKEY_GOAL_SCORERS';
+		    processApiProcedures('READ-APIMATCH-AND-POPULATE');
+		    startMatchTimeUpdate();
+		} else {
 	        processApiProcedures('LOAD_MATCH');
 	    }
 	    break;
@@ -803,7 +807,9 @@ function processApiProcedures(whatToProcess)
 			        setdata(data);
 			    } else if ($('#selectedBroadcaster').val() === 'GOLF') {
 			        updateConnectionSignal(data.status);
-			    } else if ($('#selectedBroadcaster').val() === 'Basketball') {
+			    }else if ($('#selectedBroadcaster').val() === 'ILT20') {
+				    updateConnectionSignal(data.status);
+				} else if ($('#selectedBroadcaster').val() === 'Basketball') {
 			        if (data !== null && data !== undefined) {
 			            let INCP_SportEvent = data.INCP_SportEvent || null;
 			            if (INCP_SportEvent) {

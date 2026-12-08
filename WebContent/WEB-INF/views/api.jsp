@@ -57,6 +57,7 @@
 	        console.log("API Error:", status);
 	    }
 	}
+  setInterval(() => {processCricketProcedures('READ-APIMATCH-AND-POPULATE');}, 1000);
   </script>  
 <style>
         table {
